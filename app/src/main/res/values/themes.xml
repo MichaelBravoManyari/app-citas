@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Base application theme.
+        The actual Material 3 color scheme is defined in AppointmentsTheme (Compose).
+        This XML theme only configures the Activity window before Compose takes over:
+        - windowIsTranslucent + windowBackground=transparent enables edge-to-edge.
+        - NoActionBar removes the legacy toolbar (Compose TopAppBar is used instead).
+    -->
+    <style name="Theme.Appointments" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!--
+        Splash screen theme applied to MainActivity before Compose renders.
+        Uses the brand navy as the splash background.
+    -->
+    <style name="Theme.Appointments.Splash" parent="Theme.Appointments">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+</resources>
