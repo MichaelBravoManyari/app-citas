@@ -144,3 +144,39 @@ Configuración de inyección de dependencias usando **Hilt**.
 * **Coroutines + Flow** → manejo de estado y asincronía
 
 ---
+
+## ⚙️ Integración Continua (CI)
+
+Este proyecto utiliza **GitHub Actions** para automatizar el proceso de build y verificación de calidad del código en cada cambio.
+
+### 🔄 Flujo de CI
+
+El pipeline se ejecuta automáticamente cuando:
+
+* Se hace push a la rama `main`
+* Se abre o actualiza un Pull Request hacia `main`
+
+### 🛠️ Tareas ejecutadas
+
+El workflow realiza las siguientes acciones:
+
+1. **Checkout del código**
+2. **Configuración de JDK 17**
+3. **Cache de dependencias de Gradle** (mejora tiempos de ejecución)
+4. **Build del proyecto**
+5. **Análisis estático con Lint**
+
+### 📄 Archivo de configuración
+
+El pipeline está definido en:
+
+```
+.github/workflows/android-ci.yml
+```
+
+### 🚀 Comandos ejecutados
+
+```bash
+./gradlew assembleDebug
+./gradlew lintDebug
+```
